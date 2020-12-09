@@ -12,9 +12,12 @@
   * The paper describes a method to optimize the processing of sparse data with convolutional neural networks.
   * Dramatically reduces computational load -> speeds up processing on sparse data.
   * 'Sparse': Data of lower 'effective' dimensionality than its representation form: line on 2d image, points in 3d, etc.
-  * Examples:
-    * Let ....
-    * Improve ...
+  * View "scope" increase in the harmful property for pixel-wise segmentation of sparse data 
+  * Illustration ([taken from author's git repo](https://github.com/facebookresearch/SparseConvNet)):
+  *  ![layers gif](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img_stridedConv_conv_deconv.gif)
+    ![layers view range subscript](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img_stridedConv_conv_deconv.png)
+
+From left: (i) an active point is highlighted; a convolution with stride 2 sees the green active sites (ii) and produces output (iii), 'children' of hightlighted active point from (i) are highlighted; a submanifold sparse convolution sees the green active sites (iv) and produces output (v); a deconvolution operation sees the green active sites (vi) and produces output (vii).
 
 * How
   * They use the additional (d + 1) dimension for d-dimensional data to track with it the "active" path throughout hidden layers to the output.

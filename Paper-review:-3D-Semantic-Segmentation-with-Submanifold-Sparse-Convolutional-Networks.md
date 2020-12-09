@@ -61,10 +61,18 @@
 
 * Architecture examples:
   * ![sample architectures](https://github.com/KushnirDmytro/ucuCV2020_HW5/blob/main/3D_SemSegm_SSCN/img/sample_architectures.gif)
+* Performance results:
+  * ![performance results](https://github.com/KushnirDmytro/ucuCV2020_HW5/blob/main/3D_SemSegm_SSCN/img/SSCN%20performance%20comparison.gif)
+     * Compared with:
+       * [ShapeContext](https://ieeexplore.ieee.org/document/993558)
+       * Dense 3D ConvNet is a dense version of the **SSCN**
+       * [Multi view 2D convolutional network](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Su_Multi-View_Convolutional_Neural_ICCV_2015_paper.pdf)
+     * Used types of SSCN compared:
+       * **C3**: operates on single spatial resolution by stacking **SSC**(·, ·, 3) convolutions. Used `8,16,32 or 64` filters/layer, and `2, 4, or 6` layers.
+     * **FCNs** & **U-net**:  `8, 16, 32, or 64` filters in the first layer, x2 filters per downsampling. `Conv_blocks` stacks of `1, 2, or`
+`3 **SSC**` or stacks of `1, 2, or 3 resid_block`
 
-  * Preserving the sparsity and suppressing activation dilation will also destroy the context of data, so it requires additional mechanics to track:
-  * 
-
+* Preserving the sparsity and suppressing activation dilation will also destroy the context of data, so it requires additional mechanics to track:
   * _following illustration and description are taken from_ ([_author's git repo_](https://github.com/facebookresearch/SparseConvNet)):
   * ![layers gif](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img_stridedConv_conv_deconv.gif)
     ![layers view range subscript](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img_stridedConv_conv_deconv.png)
@@ -83,10 +91,8 @@
 * Results
 
 
+***
 
-![Examples](images/A_Neural_Algorithm_for_Artistic_Style__examples.jpg?raw=true "Examples")
-
-*One example input image with different styles added to it.*
 
 -------------------------
 

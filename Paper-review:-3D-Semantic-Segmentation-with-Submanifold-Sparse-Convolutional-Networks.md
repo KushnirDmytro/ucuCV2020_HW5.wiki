@@ -60,7 +60,7 @@
   * 
 
 * Architecture examples:
-  * 
+  * ![sample architectures](https://github.com/KushnirDmytro/ucuCV2020_HW5/blob/main/3D_SemSegm_SSCN/img/sample_architectures.gif)
 
   * Preserving the sparsity and suppressing activation dilation will also destroy the context of data, so it requires additional mechanics to track:
   * 

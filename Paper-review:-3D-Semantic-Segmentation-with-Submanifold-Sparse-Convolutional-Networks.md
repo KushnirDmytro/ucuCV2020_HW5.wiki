@@ -30,6 +30,7 @@
     * To limit the dilation of sparsity with convolution they _restrict _the output of each conv layer only to **active at input** points.
     * To preserve spacial information from the neighboring pixels (passes) passing forward the **pooling or stridded convolutions layers** are _essential_
 
+### Operators
 * Sparse convolution operator (_old_):
   * Defined as **SC**(_m, n, f, s_) with _m_ input feature planes, _n_ output feature planes, a filter size of _f_, and stride _s_
   * Defines active region based on its receptive field of size _f^d_.
@@ -38,10 +39,28 @@
 
 * Submanifold Sparse convolution operator (_new_):
   * **SSC**(_m, n, f_) is a modification of **SC**(_m, n, f, s=1_)
-  * Input is padded with _(f −1)/2_ zeros such that _input size == output size_. 
-  
+  * Input is padded with _(f −1)/2_ zeros such that _input size == output size_
+  * Output is active **iff** the _central pixel of the receptive field_ is active (no activity dilation)
   * They assume that ...
   * They feed the content image through the VGG net and extract the ...
+
+* Activation function (_old/same_)
+  * Ordinary but _applied **only** to active sites_
+
+* Pooling
+  * Max-pooling **MP**(_f, s_) and average-pooling **AP**(_f, s_) are variant of **SC**(_·, ·, f, s_).
+  * **MP** takes the _max_(zero vector, input feature vectors in the receptive field)
+  * **AP** calculates _f−d_ times the _sum of the active input vectors_.
+
+* Deconvolution
+  * **DC**(_·, ·, f, s_) is an inverse of the **SC**(_·, ·, f, s_)
+  * Active output regions are the same as the active inputs of **SC**
+
+### Implementation
+  * 
+
+* Architecture examples:
+  * 
 
   * Preserving the sparsity and suppressing activation dilation will also destroy the context of data, so it requires additional mechanics to track:
   * 
@@ -71,10 +90,6 @@
 
 -------------------------
 
-# Rough chapter-wise notes
+### Usable code:
+. Their [software toolbox for constructing **SSCNs**](https://github.com/facebookresearch/SparseConvNet) is publicly available.
 
-* Page 1
-  * ...
-
-* Page 2
-  * ...

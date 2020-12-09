@@ -19,12 +19,12 @@
   * Conv nets are expensive tools for data in higher dimensionalities
      * If the most space in an input signal is empty, processing of the remaining part could be optimized to use resources only for useful information processing
   * Dilation of the sparse activation via convolutions:
-     * Conv networks are inherently not suited for the processing of sparse data because of its inherent properties.
+     * Conv networks are inherently not suited for the processing of sparse data because of their inherent properties.
      * Widening of the receptive field with consecutive ordinary convolution applied is a harmful property for segmentation tasks.
      * Together with wider receptive field sparsity of data decreases, and activations are dilated in deeper layers.
         * Illustration: Sparse inputs after applied 3x3 convolution smear its activations in usual Conv nets:                 
 ![ConvNet activation dilation ptoblem](https://github.com/facebookresearch/SparseConvNet/blob/master/img/i.gif)
-         * To limit the dilation of sparsity with convolution they _restrict _the output of each Conv layer only to **active at input** points:
+         * To limit the dilation of sparsity with convolution they _restrict_ the output of each Conv layer only to **active at input** points:
 ![Active regions](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img.gif)
      * To preserve spacial information from the neighboring pixels (passes) passing forward the **pooling or strided convolutions layers** are _essential_
 

@@ -13,17 +13,29 @@
   * Dramatically reduces computational load -> speeds up processing on sparse data.
   * 'Sparse': Data of lower 'effective' dimensionality than its representation form: line on 2d image, points in 3d, etc.
   * Proposed _submanifold sparse convolutional networks_ (**SSCNs**) for the efficient processing of high-dimensional, sparse input data.
-  * They explain naming "SSCNs" because network process _low-dimensional_ data living in a space of_ higher dimensionality_
+  * They explain naming "SSCNs" because network process _low-dimensional_ data living in a space of _higher dimensionality_
 
 * Aimed problems
   * Conv nets are expensive tools for data in higher dimensionalities
      * If the most space in an input signal is empty, processing of the remaining part could be optimized to use resources only for useful information processing
-  * Segmentation of sparse data is impaired because of Conv networks principle properties:
+  * Dilation of the sparse activation via convolutions:
+     * Conv networks are inherently not suited for the processing of sparse data because of its inherent properties.
      * Widening of the receptive field with consecutive ordinary convolution applied is a harmful property for segmentation tasks.
      * Together with wider receptive field sparsity of data decreases, and activations are dilated in deeper layers.
-        * Illustration: Sparse inputs after applied 3x3 convolution smear its activations in usual Conv nets:
- ![](https://github.com/facebookresearch/SparseConvNet/blob/master/img/i.gif)
+        * Illustration: Sparse inputs after applied 3x3 convolution smear its activations in usual Conv nets:                 
+![ConvNet activation dilation ptoblem](https://github.com/facebookresearch/SparseConvNet/blob/master/img/i.gif)
+         * To limit the dilation of sparsity with convolution they _restrict _the output of each Conv layer only to **active at input** points:
+![Active regions](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img.gif)
+     * To preserve spacial information from the neighboring pixels (passes) passing forward the **pooling or strided convolutions layers** are _essential_
 
+      * _following illustration and description are taken from_ ([_author's git repo_](https://github.com/facebookresearch/SparseConvNet)):
+      * ![layers gif](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img_stridedConv_conv_deconv.gif)
+    ![layers view range subscript](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img_stridedConv_conv_deconv.png)
+    + (i) an active point is highlighted; a convolution with stride 2 sees the green active sites
+    + (ii) and produces output
+    + (iii) 'children' of a highlighted active point from (i) are highlighted;
+    + a submanifold sparse convolution sees the green active sites (iv) and produces output (v);
+    + a deconvolution operation sees the green active sites (vi) and produces output (vii).
 
 * How
   * They use the additional _(d + 1)st_ dimension for _d_-dimensional data to track the **"active"** path throughout hidden layers to the output.
@@ -33,10 +45,6 @@
   * To mark the "inactive" elements of a network they used the **ground state** of a feature vector: all zeros, some value at the **ground state** position.
     * The _Value _of a **ground state** (_**ground value**_) is similar to bias coming from the dataset itself.
     * Therefore the _**ground value**_ calculated _once_ **per** forward **pass **at _training_ time, and only _once_ **for all** forward passes at _test_ time.
-* Dilation of the sparse activation via convolutions:
-    * To limit the dilation of sparsity with convolution they _restrict _the output of each conv layer only to **active at input** points.
-    * To preserve spacial information from the neighboring pixels (passes) passing forward the **pooling or strided convolutions layers** are _essential_
-
 
 ### Operators
 * Sparse convolution operator (_old_):
@@ -109,20 +117,7 @@ _output feature matrix_ (could be done in _GPU_)
         * **FCNs** & **U-net**:  `8, 16, 32, or 64` filters in the first layer, x2 filters per downsampling. `Conv_blocks` stacks of `1, 2, or`
 `3 **SSC**` or stacks of `1, 2, or 3 resid_block`
 
-
-
-
-* Preserving the sparsity and suppressing activation dilation will also destroy the context of data, so it requires additional mechanics to track:
-  * _following illustration and description are taken from_ ([_author's git repo_](https://github.com/facebookresearch/SparseConvNet)):
-  * ![layers gif](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img_stridedConv_conv_deconv.gif)
-    ![layers view range subscript](https://github.com/facebookresearch/SparseConvNet/blob/master/img/img_stridedConv_conv_deconv.png)
-    + (i) an active point is highlighted; a convolution with stride 2 sees the green active sites
-    + (ii) and produces output
-    + (iii) 'children' of a highlighted active point from (i) are highlighted;
-    + a submanifold sparse convolution sees the green active sites (iv) and produces output (v);
-    + a deconvolution operation sees the green active sites (vi) and produces output (vii).
-
 -------------------------
 
 ### Usable code:
-. Their [software toolbox for constructing **SSCNs**](https://github.com/facebookresearch/SparseConvNet) is publicly available.
+Their [software toolbox for constructing **SSCNs**](https://github.com/facebookresearch/SparseConvNet) is publicly available.

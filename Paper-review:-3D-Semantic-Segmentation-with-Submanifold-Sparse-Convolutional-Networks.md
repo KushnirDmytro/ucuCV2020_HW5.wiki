@@ -9,7 +9,7 @@
 # Summary
 
 * What
-  * The paper describes a method to optimize the processing of sparse data with convolutional neural networks.
+  * The paper describes an approach to optimize the processing of sparse data with convolutional neural networks.
   * Dramatically reduces computational load -> speeds up processing on sparse data.
   * 'Sparse': Data of lower 'effective' dimensionality than its representation form: line on 2d image, points in 3d, etc.
   * Widening of the receptive field with consecutive ordinary convolution applied is a harmful property for segmentation tasks.
@@ -18,9 +18,28 @@
 
     * Sparse inputs after applied 3x3 convolution smear its activations in usual Conv nets
     
-
 * How
-  * They use the additional _(d + 1)_ dimension for _d_-dimensional data to track with it the "active" path throughout hidden layers to the output.
+  * They use the additional _(d + 1)st_ dimension for _d_-dimensional data to track the **"active"** path throughout hidden layers to the output.
+  * Sparse "active" route is precomputed in advance on each iteration, then active "mask" will be applied for all required computations.
+  * Active "route" is tracked by the hash table, where the pixel (or weight in hidden layer) position is a key and ...?
+  * Also the "activity" features could be used to sparsify originally non-sparse data, using some threshold to remove some weak data points. 
+  * To mark the "inactive" elements of a network they used the **ground state** of a feature vector: all zeros, some value at the **ground state** position.
+    * The _Value _of a **ground state** (_**ground value**_) is similar to bias coming from the dataset itself.
+    * Therefore the _**ground value**_ calculated _once_ **per** forward **pass **at _training_ time, and only _once_ **for all** forward passes at _test_ time.
+* Dilation of the sparse activation via convolutions:
+    * To limit the dilation of sparsity with convolution they _restrict _the output of each conv layer only to **active at input** points.
+    * To preserve spacial information from the neighboring pixels (passes) passing forward the **pooling or stridded convolutions layers** are _essential_
+
+* Sparse convolution operator (_old_):
+  * Defined as **SC**(_m, n, f, s_) with _m_ input feature planes, _n_ output feature planes, a filter size of _f_, and stride _s_
+  * Defines active region based on its receptive field of size _f^d_.
+  * Example: For the input of size _l_, then the output has size _(l−f+s)/s_
+  * Reduces approx ~50% of computations.
+
+* Submanifold Sparse convolution operator (_new_):
+  * **SSC**(_m, n, f_) is a modification of **SC**(_m, n, f, s=1_)
+  * Input is padded with _(f −1)/2_ zeros such that _input size == output size_. 
+  
   * They assume that ...
   * They feed the content image through the VGG net and extract the ...
 
